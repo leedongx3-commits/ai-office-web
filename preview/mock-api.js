@@ -216,6 +216,7 @@
     if (path.indexOf('/api/agent-chat/feed') === 0) {
       feedCalls += 1;
       window.__mockStats.feed += 1;
+      if (params.get('empty') === '1') return Promise.resolve(res(200, []));
       if (failMode === '401' && feedCalls > 1) {
         return Promise.resolve(res(401, { detail: 'Invalid or missing credentials' }));
       }
@@ -224,6 +225,7 @@
 
     if (path.indexOf('/api/muse-chat/replies') === 0) {
       window.__mockStats.replies += 1;
+      if (params.get('empty') === '1') return Promise.resolve(res(200, []));
       if (failMode === '401') {
         return Promise.resolve(res(401, { detail: 'Invalid or missing credentials' }));
       }
