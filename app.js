@@ -33,7 +33,7 @@
       turns: 4,
       target: 'agent-room',
       items: [],
-      sig: '',
+      sig: null,
       syncing: false,
       sending: false,
       tidy: false
@@ -263,7 +263,7 @@
     state.session = null;
     state.desk.thread = [];
     state.room.items = [];
-    state.room.sig = '';
+    state.room.sig = null;
     state.acked = Object.create(null);
     clearStorage();
     showGate('세션이 만료되었어요. 다시 로그인해 주세요.');
@@ -463,7 +463,7 @@
     state.session = null;
     state.desk.thread = [];
     state.room.items = [];
-    state.room.sig = '';
+    state.room.sig = null;
     state.acked = Object.create(null);
     clearStorage();
     if (window.google && window.google.accounts && window.google.accounts.id) {
