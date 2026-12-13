@@ -11,6 +11,6 @@
  * 값이 placeholder 로 남아 있으면 화면에 설정 안내 문구가 표시됩니다.
  */
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com',
+  GOOGLE_CLIENT_ID: '203549063912-g9d6v8801d7cuqo3sb111jntgmm6g23h.apps.googleusercontent.com',
   RELAY_BASE_URL: 'https://ai-office-relay-8k41.onrender.com',
 };
