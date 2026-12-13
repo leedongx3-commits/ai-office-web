@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>390px 미리보기 · AI 비서실</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #5d6577; }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      box-sizing: border-box;
+    }
+    #hud {
+      color: #f2f4f8;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    #wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 390px;
+      max-width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    #frame { display: block; width: 390px; height: 100%; border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <div id="hud">390px</div>
+  <div id="wrap"><iframe id="frame" title="390px 미리보기"></iframe></div>
+  <script src="mobile.js"></script>
+</body>
+</html>
