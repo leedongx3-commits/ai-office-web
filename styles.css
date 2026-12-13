@@ -692,6 +692,8 @@ button { cursor: pointer; }
 
 .composer textarea::placeholder { color: #a2a7b3; }
 
+.composer textarea::-webkit-scrollbar { width: 0; height: 0; }
+
 .composer textarea:focus {
   outline: 2px solid #cfc4f5;
   outline-offset: 1px;
