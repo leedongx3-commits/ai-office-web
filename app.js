@@ -264,6 +264,7 @@
     state.desk.thread = [];
     state.room.items = [];
     state.room.sig = '';
+    state.acked = Object.create(null);
     clearStorage();
     showGate('세션이 만료되었어요. 다시 로그인해 주세요.');
   }
@@ -681,17 +682,17 @@
         applyReplyToDesk(item);
       });
 
-      // 화면에 띄운 즉시 확인 처리합니다. (회의 댓글은 채팅방에서 보이므로 함께 ack)
-      try {
-        await api('/api/muse-chat/ack', { method: 'POST', body: { ids: ids } });
-      } catch (err) {
-        if (err.status === 401) return;
-      }
-
+      // 화면에 먼저 띄우고, 곧바로 확인 처리(ack)합니다. 회의 댓글은 채팅방에서 보이므로 함께 ack.
       if (singles.length) {
         saveDeskThread();
         renderDesk();
         toast('새 답변이 도착했어요.');
+      }
+
+      try {
+        await api('/api/muse-chat/ack', { method: 'POST', body: { ids: ids } });
+      } catch (err) {
+        if (err.status === 401) return;
       }
     } catch (err) {
       if (err.status !== 401) {

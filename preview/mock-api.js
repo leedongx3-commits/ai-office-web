@@ -13,6 +13,9 @@
   var params = new URLSearchParams(location.search);
   var failMode = params.get('fail') || '';
 
+  // 검증용 호출 카운터 (preview/mobile.html 에서 읽어 확인합니다)
+  window.__mockStats = { feed: 0, replies: 0, acks: [], sends: 0 };
+
   window.AI_OFFICE_CONFIG = {
     GOOGLE_CLIENT_ID: 'mock-client-000000.apps.googleusercontent.com',
     RELAY_BASE_URL: 'https://relay.mock'
@@ -212,6 +215,7 @@
 
     if (path.indexOf('/api/agent-chat/feed') === 0) {
       feedCalls += 1;
+      window.__mockStats.feed += 1;
       if (failMode === '401' && feedCalls > 1) {
         return Promise.resolve(res(401, { detail: 'Invalid or missing credentials' }));
       }
@@ -219,6 +223,7 @@
     }
 
     if (path.indexOf('/api/muse-chat/replies') === 0) {
+      window.__mockStats.replies += 1;
       if (failMode === '401') {
         return Promise.resolve(res(401, { detail: 'Invalid or missing credentials' }));
       }
@@ -237,6 +242,7 @@
       } catch (err) {
         ackBody = {};
       }
+      window.__mockStats.acks.push(ackBody.ids || []);
       return Promise.resolve(res(200, { ok: true, acked: ackBody.ids || [], not_found: [] }));
     }
 
@@ -249,6 +255,7 @@
       }
       var turns = Number(payload.meeting_turns) || 1;
       var meeting = turns >= 2;
+      window.__mockStats.sends += 1;
       seq += 1;
       var id = 'mock-send-' + seq;
       var text = String(payload.message || '');
